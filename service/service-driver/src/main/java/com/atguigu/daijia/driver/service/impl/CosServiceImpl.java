@@ -40,9 +40,9 @@ public class CosServiceImpl implements CosService {
     /**
      * 上传
      *
-     * @param file
-     * @param path
-     * @return
+     * @param file 要上传的文件
+     * @param path 上传路径
+     * @return 上传对象
      */
     @Override
     public CosUploadVo upload(MultipartFile file, String path) {
@@ -70,7 +70,7 @@ public class CosServiceImpl implements CosService {
             throw new RuntimeException(e);
         }
         putObjectRequest.setStorageClass(StorageClass.Standard);
-        PutObjectResult putObjectResult = cosClient.putObject(putObjectRequest); //上传文件
+        cosClient.putObject(putObjectRequest);//上传文件
         cosClient.shutdown();
 
         //图片审核
@@ -91,8 +91,8 @@ public class CosServiceImpl implements CosService {
 
     /**
      * 获取临时签名URL
-     * @param path
-     * @return
+     * @param path 图片上传路径
+     * @return 临时签名URL
      */
     @Override
     public String getImageUrl(String path) {
@@ -117,7 +117,7 @@ public class CosServiceImpl implements CosService {
     /**
      * 生成COS客户端
      *
-     * @return
+     * @return COS客户端
      */
     private COSClient getPrivateCOSClient() {
         // 1 传入获取到的临时密钥 (secretId, secretKey)
@@ -130,7 +130,6 @@ public class CosServiceImpl implements CosService {
         // 这里建议设置使用 https 协议
         clientConfig.setHttpProtocol(HttpProtocol.https);
         // 3 生成 cos 客户端
-        COSClient cosClient = new COSClient(cred, clientConfig);
-        return cosClient;
+        return new COSClient(cred, clientConfig);
     }
 }

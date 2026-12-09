@@ -154,8 +154,8 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 更新司机认证信息
      *
-     * @param updateDriverAuthInfoForm
-     * @return
+     * @param updateDriverAuthInfoForm 要更新的数据
+     * @return 是否更新成功标识
      */
     @Override
     public Boolean updateDriverAuthInfo(UpdateDriverAuthInfoForm updateDriverAuthInfoForm) {
@@ -165,8 +165,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
         DriverInfo driverInfo = new DriverInfo();
         driverInfo.setId(driverId);
         BeanUtils.copyProperties(updateDriverAuthInfoForm, driverInfo);
-        boolean update = this.updateById(driverInfo);
-        return update;
+        return this.updateById(driverInfo);
     }
 
     /**

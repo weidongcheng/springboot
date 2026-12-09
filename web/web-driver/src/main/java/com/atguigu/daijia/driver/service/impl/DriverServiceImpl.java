@@ -58,28 +58,26 @@ public class DriverServiceImpl implements DriverService {
     /**
      * 获取司机认证信息
      *
-     * @param driverId
-     * @return
+     * @param driverId 司机id
+     * @return 司机认证vo
      */
     @Override
     public DriverAuthInfoVo getDriverAuthInfo(Long driverId) {
         //远程调用获取司机认证信息
         Result<DriverAuthInfoVo> authInfoVoResult = driverInfoFeignClient.getDriverAuthInfo(driverId);
-        DriverAuthInfoVo driverAuthInfoVo = authInfoVoResult.getData();
-        return driverAuthInfoVo;
+        return authInfoVoResult.getData();
     }
 
     /**
      * 更新司机认证信息
      *
-     * @param updateDriverAuthInfoForm
+     * @param updateDriverAuthInfoForm 要更新的数据
      * @return
      */
     @Override
     public Boolean updateDriverAuthInfo(UpdateDriverAuthInfoForm updateDriverAuthInfoForm) {
         Result<Boolean> booleanResult = driverInfoFeignClient.updateDriverAuthInfo(updateDriverAuthInfoForm);
-        Boolean data = booleanResult.getData();
-        return data;
+        return booleanResult.getData();
     }
 
     /**

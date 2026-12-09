@@ -5,7 +5,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.Date;
-
+/**
+ * @author: wdc
+ * @date: 2026/12/9 11:12
+ * @description: 司机认证信息vo
+ */
 @Data
 public class DriverAuthInfoVo {
 
