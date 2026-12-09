@@ -3,6 +3,11 @@ package com.atguigu.daijia.model.form.driver;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+/**
+ * @Author: wdc
+ * @Date: 2026/12/9 11:36
+ * @Description: 司机人脸模型
+ */
 @Data
 public class DriverFaceModelForm {
 
