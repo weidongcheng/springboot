@@ -5,7 +5,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 15:02
+ * @Description: 驾驶路线对象
+ */
 @Data
 public class DrivingLineVo {
 

@@ -31,7 +31,7 @@ public class MapServiceImpl implements MapService {
     /**
      * 计算驾驶线路
      *
-     * @param calculateDrivingLineForm
+     * @param calculateDrivingLineForm 驾驶路线对象
      * @return
      */
     @Override
@@ -60,11 +60,13 @@ public class MapServiceImpl implements MapService {
         //判断是否调用成功
         Integer status = result.getInteger("status");
         if (status != 0) {
+            System.err.println(result.getString("message"));
             throw new GuiguException(ResultCodeEnum.MAP_FAIL);
         }
 
         //返回第一条最佳路线信息
-        JSONObject route = result.getJSONObject("result").getJSONArray("routes").getJSONObject(0);
+        JSONObject route = result.getJSONObject("result")
+                .getJSONArray("routes").getJSONObject(0);
         //创建vo对象
         DrivingLineVo drivingLineVo = new DrivingLineVo();
         //预估时间
