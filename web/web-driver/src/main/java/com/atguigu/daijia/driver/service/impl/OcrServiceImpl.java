@@ -20,14 +20,13 @@ public class OcrServiceImpl implements OcrService {
 
     /**
      * 身份证识别
-     * @param file
-     * @return
+     * @param file 图片
+     * @return 身份证信息对象
      */
     @Override
     public IdCardOcrVo idCardOcr(MultipartFile file) {
         Result<IdCardOcrVo> idCardOcrVoResult = ocrFeignClient.idCardOcr(file);
-        IdCardOcrVo idCardOcrVo = idCardOcrVoResult.getData();
-        return idCardOcrVo;
+        return idCardOcrVoResult.getData();
     }
 
     /**

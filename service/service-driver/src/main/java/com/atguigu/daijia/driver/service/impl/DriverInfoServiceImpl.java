@@ -241,7 +241,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 判断司机当日是否进行过人脸识别
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -252,8 +252,8 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
         //年-月-日 格式
         wrapper.eq(DriverFaceRecognition::getFaceDate, new DateTime().toString("yyyy-MM-dd"));
         //调用mapper方法
-        Long conut = driverFaceRecognitionMapper.selectCount(wrapper);
-        return conut != 0;
+        Long count = driverFaceRecognitionMapper.selectCount(wrapper);
+        return count != 0;
     }
 
     /**
@@ -307,9 +307,9 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
             }
 
         } catch (TencentCloudSDKException e) {
-            System.out.println(e.toString());
+            System.out.println(e);
         }
-        throw new GuiguException(ResultCodeEnum.FACE_ERROR);
+        throw new GuiguException(ResultCodeEnum.NO_FACE_RECONCILE_ERROR);
     }
 
     /**
@@ -371,7 +371,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 人脸静态活体检测
      *
-     * @param imageBase64
+     * @param imageBase64 要验证的人脸图片base64
      * @return
      */
     private Boolean detectLiveFace(String imageBase64) {

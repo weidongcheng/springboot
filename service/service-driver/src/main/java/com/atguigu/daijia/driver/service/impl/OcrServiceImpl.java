@@ -1,8 +1,6 @@
 package com.atguigu.daijia.driver.service.impl;
 
 import com.alibaba.nacos.common.codec.Base64;
-import com.atguigu.daijia.common.execption.GuiguException;
-import com.atguigu.daijia.common.result.ResultCodeEnum;
 import com.atguigu.daijia.driver.config.TencentCloudProperties;
 import com.atguigu.daijia.driver.service.CosService;
 import com.atguigu.daijia.driver.service.OcrService;
@@ -37,8 +35,8 @@ public class OcrServiceImpl implements OcrService {
 
     /**
      * 身份证识别
-     * @param file
-     * @return
+     * @param file 图片
+     * @return 身份证信息vo
      */
     @Override
     public IdCardOcrVo idCardOcr(MultipartFile file) {
@@ -74,7 +72,8 @@ public class OcrServiceImpl implements OcrService {
                 //身份证正面
                 idCardOcrVo.setName(resp.getName());
                 idCardOcrVo.setGender("男".equals(resp.getSex()) ? "1" : "2");
-                idCardOcrVo.setBirthday(DateTimeFormat.forPattern("yyyy/MM/dd").parseDateTime(resp.getBirth()).toDate());
+                idCardOcrVo.setBirthday(DateTimeFormat.forPattern("yyyy/MM/dd")
+                        .parseDateTime(resp.getBirth()).toDate());
                 idCardOcrVo.setIdcardNo(resp.getIdNum());
                 idCardOcrVo.setIdcardAddress(resp.getAddress());
 
@@ -86,7 +85,8 @@ public class OcrServiceImpl implements OcrService {
                 //身份证反面
                 //证件有效期："2010.07.21-2020.07.21"
                 String idcardExpireString = resp.getValidDate().split("-")[1];
-                idCardOcrVo.setIdcardExpire(DateTimeFormat.forPattern("yyyy.MM.dd").parseDateTime(idcardExpireString).toDate());
+                idCardOcrVo.setIdcardExpire(DateTimeFormat.forPattern("yyyy.MM.dd")
+                        .parseDateTime(idcardExpireString).toDate());
                 //上传身份证反面图片到腾讯云cos
                 CosUploadVo cosUploadVo = cosService.upload(file, "idCard");
                 idCardOcrVo.setIdcardBackUrl(cosUploadVo.getUrl());
@@ -103,7 +103,7 @@ public class OcrServiceImpl implements OcrService {
     /**
      * 驾驶证识别
      *
-     * @param file
+     * @param file 要识别的图片
      * @return
      */
     @Override
@@ -138,8 +138,10 @@ public class OcrServiceImpl implements OcrService {
                 driverLicenseOcrVo.setName(resp.getName());
                 driverLicenseOcrVo.setDriverLicenseClazz(resp.getClass_());
                 driverLicenseOcrVo.setDriverLicenseNo(resp.getCardCode());
-                driverLicenseOcrVo.setDriverLicenseIssueDate(DateTimeFormat.forPattern("yyyy-MM-dd").parseDateTime(resp.getDateOfFirstIssue()).toDate());
-                driverLicenseOcrVo.setDriverLicenseExpire(DateTimeFormat.forPattern("yyyy-MM-dd").parseDateTime(resp.getEndDate()).toDate());
+                driverLicenseOcrVo.setDriverLicenseIssueDate(DateTimeFormat
+                        .forPattern("yyyy-MM-dd").parseDateTime(resp.getDateOfFirstIssue()).toDate());
+                driverLicenseOcrVo.setDriverLicenseExpire(DateTimeFormat
+                        .forPattern("yyyy-MM-dd").parseDateTime(resp.getEndDate()).toDate());
 
                 //上传驾驶证反面图片到腾讯云cos
                 CosUploadVo cosUploadVo = cosService.upload(file, "driverLicense");
@@ -154,7 +156,8 @@ public class OcrServiceImpl implements OcrService {
             }
             return driverLicenseOcrVo;
         } catch (Exception e) {
-            throw new GuiguException(ResultCodeEnum.DATA_ERROR);
+            e.printStackTrace();
+            return null;
         }
     }
 }

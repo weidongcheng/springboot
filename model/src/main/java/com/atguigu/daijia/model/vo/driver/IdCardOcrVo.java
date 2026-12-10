@@ -5,6 +5,11 @@ import lombok.Data;
 
 import java.util.Date;
 
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 9:35
+ * @Description: 身份证信息
+ */
 @Data
 public class IdCardOcrVo {
 
