@@ -5,7 +5,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.Date;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 15:39
+ * @Description: 预估费用规则
+ */
 @Data
 public class FeeRuleRequestForm {
 

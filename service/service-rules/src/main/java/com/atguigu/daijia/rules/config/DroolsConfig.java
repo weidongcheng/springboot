@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * @author wdc。
  * @date 2026/11/23 16:53。
+ * Drools配置类
  */
 @Slf4j
 @Configuration
@@ -31,7 +32,6 @@ public class DroolsConfig {
         kb.buildAll();
 
         KieModule kieModule = kb.getKieModule();
-        KieContainer kieContainer = kieServices.newKieContainer(kieModule.getReleaseId());
-        return kieContainer;
+        return kieServices.newKieContainer(kieModule.getReleaseId());
     }
 }

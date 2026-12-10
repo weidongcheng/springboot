@@ -5,6 +5,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 15:40
+ * @Description: 费用规则返回对象
+ */
 @Data
 public class FeeRuleResponseVo {
 
