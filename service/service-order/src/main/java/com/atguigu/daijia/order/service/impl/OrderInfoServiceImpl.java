@@ -195,8 +195,8 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 乘客端查找当前订单
      *
-     * @param customerId
-     * @return
+     * @param customerId 乘客id
+     * @return 当前订单对象
      */
     @Override
     public CurrentOrderInfoVo searchCustomerCurrentOrder(Long customerId) {
@@ -596,6 +596,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
 
     /**
      * 取消订单
+     *
      * @param orderId
      */
     @Override
@@ -619,14 +620,15 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
 
     /**
      * 更新订单优惠券金额
+     *
      * @param orderId
      * @param couponAmount
      * @return
      */
     @Override
     public Boolean updateCouponAmount(Long orderId, BigDecimal couponAmount) {
-        int row = orderBillMapper.updateCouponAmount(orderId,couponAmount);
-        if(row != 1) {
+        int row = orderBillMapper.updateCouponAmount(orderId, couponAmount);
+        if (row != 1) {
             throw new GuiguException(ResultCodeEnum.UPDATE_ERROR);
         }
         return true;

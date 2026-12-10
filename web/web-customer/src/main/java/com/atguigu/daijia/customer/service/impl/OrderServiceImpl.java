@@ -167,8 +167,8 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 乘客端查找当前订单
      *
-     * @param customerId
-     * @return
+     * @param customerId 乘客id
+     * @return 当前订单对象
      */
     @Override
     public CurrentOrderInfoVo searchCustomerCurrentOrder(Long customerId) {
