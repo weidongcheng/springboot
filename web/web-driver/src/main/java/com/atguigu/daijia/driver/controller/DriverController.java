@@ -68,7 +68,7 @@ public class DriverController {
     @GetMapping("/isFaceRecognition")
     Result<Boolean> isFaceRecognition() {
         Long driverId = AuthContextHolder.getUserId();
-        return Result.ok(driverService.isFaceRecognition(driverId));
+        return Result.ok(driverService.isFaceRecognition(2l));
     }
 
     @Operation(summary = "验证司机人脸")

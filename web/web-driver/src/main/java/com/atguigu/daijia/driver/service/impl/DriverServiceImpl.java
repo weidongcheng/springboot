@@ -95,7 +95,7 @@ public class DriverServiceImpl implements DriverService {
     /**
      * 判断司机当日是否进行过人脸识别
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -106,7 +106,7 @@ public class DriverServiceImpl implements DriverService {
     /**
      * 验证司机人脸
      *
-     * @param driverFaceModelForm
+     * @param driverFaceModelForm 司机人脸模型对象
      * @return
      */
     @Override
@@ -118,7 +118,7 @@ public class DriverServiceImpl implements DriverService {
     /**
      * 开始接单服务
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -151,7 +151,7 @@ public class DriverServiceImpl implements DriverService {
     /**
      * 停止接单服务
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override

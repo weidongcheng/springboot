@@ -15,6 +15,7 @@ import com.atguigu.daijia.model.vo.order.NewOrderDataVo;
 import com.atguigu.daijia.order.client.OrderInfoFeignClient;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -42,7 +43,7 @@ public class NewOrderServiceImpl implements NewOrderService {
     /**
      * 创建并启动任务调度方法
      *
-     * @param newOrderTaskVo
+     * @param newOrderTaskVo 新订单任务对象
      * @return
      */
     @Override
@@ -77,7 +78,7 @@ public class NewOrderServiceImpl implements NewOrderService {
     /**
      * 执行任务：搜索附件代驾司机
      *
-     * @param jobId
+     * @param jobId 定时任务id
      */
     @Override
     public void executeTask(long jobId) {
@@ -128,15 +129,16 @@ public class NewOrderServiceImpl implements NewOrderService {
                 redisTemplate.expire(repeatKey, RedisConstant.DRIVER_ORDER_REPEAT_LIST_EXPIRES_TIME, TimeUnit.MINUTES);
 
                 NewOrderDataVo newOrderDataVo = new NewOrderDataVo();
-                newOrderDataVo.setOrderId(newOrderTaskVo.getOrderId());
-                newOrderDataVo.setStartLocation(newOrderTaskVo.getStartLocation());
-                newOrderDataVo.setEndLocation(newOrderTaskVo.getEndLocation());
-                newOrderDataVo.setExpectAmount(newOrderTaskVo.getExpectAmount());
-                newOrderDataVo.setExpectDistance(newOrderTaskVo.getExpectDistance());
-                newOrderDataVo.setExpectTime(newOrderTaskVo.getExpectTime());
-                newOrderDataVo.setFavourFee(newOrderTaskVo.getFavourFee());
-                newOrderDataVo.setDistance(driver.getDistance());
-                newOrderDataVo.setCreateTime(newOrderTaskVo.getCreateTime());
+//                newOrderDataVo.setOrderId(newOrderTaskVo.getOrderId());
+//                newOrderDataVo.setStartLocation(newOrderTaskVo.getStartLocation());
+//                newOrderDataVo.setEndLocation(newOrderTaskVo.getEndLocation());
+//                newOrderDataVo.setExpectAmount(newOrderTaskVo.getExpectAmount());
+//                newOrderDataVo.setExpectDistance(newOrderTaskVo.getExpectDistance());
+//                newOrderDataVo.setExpectTime(newOrderTaskVo.getExpectTime());
+//                newOrderDataVo.setFavourFee(newOrderTaskVo.getFavourFee());
+//                newOrderDataVo.setDistance(driver.getDistance());
+//                newOrderDataVo.setCreateTime(newOrderTaskVo.getCreateTime());
+                BeanUtils.copyProperties(newOrderTaskVo,newOrderDataVo);
                 //新订单保存司机的临时队列，Redis里面List集合
                 String key = RedisConstant.DRIVER_ORDER_TEMP_LIST + driver.getDriverId();
                 //放入顺序：1，2，3
@@ -151,7 +153,7 @@ public class NewOrderServiceImpl implements NewOrderService {
     /**
      * 查询司机新订单数据
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -173,7 +175,7 @@ public class NewOrderServiceImpl implements NewOrderService {
     /**
      * 清空新订单队列数据
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override

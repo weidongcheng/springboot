@@ -258,7 +258,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 人脸识别
      *
-     * @param driverFaceModelForm
+     * @param driverFaceModelForm 司机人脸模型对象
      * @return
      */
     @Override
@@ -314,8 +314,8 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 更新接单状态
      *
-     * @param driverId
-     * @param status
+     * @param driverId 司机id
+     * @param status 状态
      * @return
      */
     @Override

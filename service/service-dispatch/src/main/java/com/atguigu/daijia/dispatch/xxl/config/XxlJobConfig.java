@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * @author wdc。
  * @date 2026/11/25 12:11。
+ * xxl定时任务执行器组件配置类
  */
 @Configuration
 public class XxlJobConfig {

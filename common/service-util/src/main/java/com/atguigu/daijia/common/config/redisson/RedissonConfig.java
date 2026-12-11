@@ -13,6 +13,7 @@ import org.springframework.util.StringUtils;
 /**
  * @author wdc。
  * @date 2026/11/27 16:17。
+ * Redisson配置类
  */
 @Data
 @Configuration

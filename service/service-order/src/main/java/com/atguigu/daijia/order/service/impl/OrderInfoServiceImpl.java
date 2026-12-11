@@ -133,8 +133,8 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 司机抢单 使用Redisson分布式锁
      *
-     * @param driverId
-     * @param orderId
+     * @param driverId 司机id
+     * @param orderId 订单id
      * @return
      */
     @Override
@@ -637,8 +637,8 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 司机抢单：乐观锁方案解决并发问题
      *
-     * @param driverId
-     * @param orderId
+     * @param driverId 司机id
+     * @param orderId 订单id
      * @return
      */
     public Boolean robNewOrder1(Long driverId, Long orderId) {

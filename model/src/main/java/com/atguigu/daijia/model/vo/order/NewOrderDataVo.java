@@ -5,7 +5,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.Date;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/11 14:48
+ * @Description: 新订单数据对象
+ */
 @Data
 public class NewOrderDataVo {
 

@@ -80,7 +80,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 查询司机新订单数据
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -103,7 +103,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 司机端查找当前订单
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
