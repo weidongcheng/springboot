@@ -227,15 +227,14 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 获取司机设置信息
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
     public DriverSet getDriverSet(Long driverId) {
         LambdaQueryWrapper<DriverSet> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(DriverSet::getDriverId, driverId);
-        DriverSet driverSet = driverSetMapper.selectOne(wrapper);
-        return driverSet;
+        return driverSetMapper.selectOne(wrapper);
     }
 
     /**

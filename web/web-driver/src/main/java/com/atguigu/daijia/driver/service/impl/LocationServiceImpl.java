@@ -29,7 +29,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 更新司机经纬度位置
      *
-     * @param updateDriverLocationForm
+     * @param updateDriverLocationForm 司机位置信息对象
      * @return
      */
     @Override

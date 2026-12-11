@@ -35,7 +35,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 
 
@@ -58,7 +57,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 更新司机位置信息
      *
-     * @param updateDriverLocationForm
+     * @param updateDriverLocationForm 司机位置信息对象
      * @return
      */
     @Override
@@ -77,7 +76,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 删除司机位置信息
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -90,7 +89,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 搜索附近满足条件的司机
      *
-     * @param searchNearByDriverForm
+     * @param searchNearByDriverForm 搜索附近司机对象
      * @return
      */
     @Override
@@ -125,10 +124,7 @@ public class LocationServiceImpl implements LocationService {
 
         List<NearByDriverVo> list = new ArrayList<>();
         if (!CollectionUtils.isEmpty(resultList)) {
-            Iterator<GeoResult<RedisGeoCommands.GeoLocation<String>>> iterator = resultList.iterator();
-            while (iterator.hasNext()) {
-                GeoResult<RedisGeoCommands.GeoLocation<String>> item = iterator.next();
-
+            for (GeoResult<RedisGeoCommands.GeoLocation<String>> item : resultList) {
                 //获取司机id
                 Long driverId = Long.parseLong(item.getContent().getName());
                 //远程调用，根据司机id获取个性化设置信息

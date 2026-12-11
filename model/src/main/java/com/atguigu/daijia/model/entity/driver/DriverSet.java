@@ -7,7 +7,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/11 11:05
+ * @Description: 司机个性化信息对象
+ */
 @Data
 @Schema(description = "DriverSet")
 @TableName("driver_set")
