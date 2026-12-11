@@ -74,7 +74,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 预估订单数据
      *
-     * @param expectOrderForm
+     * @param expectOrderForm 预估订单对象
      * @return
      */
     @Override
@@ -104,7 +104,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 乘客下单
      *
-     * @param submitOrderForm
+     * @param submitOrderForm 要提交的订单对象
      * @return
      */
     @Override
@@ -134,16 +134,8 @@ public class OrderServiceImpl implements OrderService {
         //任务调度：查询附件可以接单司机
         NewOrderTaskVo newOrderDispatchVo = new NewOrderTaskVo();
         newOrderDispatchVo.setOrderId(orderId);
-        newOrderDispatchVo.setStartLocation(orderInfoForm.getStartLocation());
-        newOrderDispatchVo.setStartPointLongitude(orderInfoForm.getStartPointLongitude());
-        newOrderDispatchVo.setStartPointLatitude(orderInfoForm.getStartPointLatitude());
-        newOrderDispatchVo.setEndLocation(orderInfoForm.getEndLocation());
-        newOrderDispatchVo.setEndPointLongitude(orderInfoForm.getEndPointLongitude());
-        newOrderDispatchVo.setEndPointLatitude(orderInfoForm.getEndPointLatitude());
-        newOrderDispatchVo.setExpectAmount(orderInfoForm.getExpectAmount());
-        newOrderDispatchVo.setExpectDistance(orderInfoForm.getExpectDistance());
+        BeanUtils.copyProperties(orderInfoForm,newOrderDispatchVo);
         newOrderDispatchVo.setExpectTime(drivingLineVo.getDuration());
-        newOrderDispatchVo.setFavourFee(orderInfoForm.getFavourFee());
         newOrderDispatchVo.setCreateTime(new Date());
         //远程调用
         Long jobId = newOrderFeignClient.addAndStartTask(newOrderDispatchVo).getData();
@@ -154,7 +146,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 查询订单状态
      *
-     * @param orderId
+     * @param orderId 订单id
      * @return
      */
     @Override

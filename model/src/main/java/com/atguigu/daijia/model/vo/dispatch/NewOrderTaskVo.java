@@ -5,7 +5,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.Date;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 16:43
+ * @Description: 订单任务对象
+ */
 @Data
 public class NewOrderTaskVo {
 
@@ -27,7 +31,7 @@ public class NewOrderTaskVo {
 	@Schema(description = "结束地点经度")
 	private BigDecimal endPointLongitude;
 
-	@Schema(description = "结束地点经度")
+	@Schema(description = "结束地点纬度")
 	private BigDecimal endPointLatitude;
 
 	@Schema(description = "预估订单金额")

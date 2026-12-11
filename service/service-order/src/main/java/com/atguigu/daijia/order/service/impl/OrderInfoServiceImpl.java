@@ -57,7 +57,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 乘客下单
      *
-     * @param orderInfoForm
+     * @param orderInfoForm 订单信息请求对象
      * @return
      */
     @Override
@@ -88,7 +88,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 发送延迟消息
      *
-     * @param orderId
+     * @param orderId 订单id
      */
     private void sendDelayMessage(Long orderId) {
         try {
@@ -111,7 +111,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 根据订单id获取订单状态
      *
-     * @param orderId
+     * @param orderId 订单id
      * @return
      */
     @Override

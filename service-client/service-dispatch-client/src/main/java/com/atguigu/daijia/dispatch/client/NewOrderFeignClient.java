@@ -17,7 +17,7 @@ public interface NewOrderFeignClient {
 
     /**
      * 添加新订单任务
-     * @param newOrderDispatchVo
+     * @param newOrderDispatchVo 订单任务对象
      * @return
      */
     @PostMapping("/dispatch/newOrder/addAndStartTask")

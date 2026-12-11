@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/10 16:42
+ * @Description: 要提交的订单对象
+ */
 @Data
 public class SubmitOrderForm {
 
