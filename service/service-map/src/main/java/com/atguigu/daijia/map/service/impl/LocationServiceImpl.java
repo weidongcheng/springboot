@@ -164,7 +164,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 司机赶往代驾起始点：更新订单地址到缓存
      *
-     * @param updateOrderLocationForm
+     * @param updateOrderLocationForm 更新订单位置信息
      * @return
      */
     @Override
@@ -181,20 +181,19 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 获取订单经纬度位置
      *
-     * @param orderId
+     * @param orderId 订单id
      * @return
      */
     @Override
     public OrderLocationVo getCacheOrderLocation(Long orderId) {
         String key = RedisConstant.UPDATE_ORDER_LOCATION + orderId;
-        OrderLocationVo orderLocationVo = (OrderLocationVo) redisTemplate.opsForValue().get(key);
-        return orderLocationVo;
+        return (OrderLocationVo) redisTemplate.opsForValue().get(key);
     }
 
     /**
      * 保存代驾服务订单位置
      *
-     * @param orderLocationServiceFormList
+     * @param orderLocationServiceFormList 订单位置服务集合
      * @return
      */
     @Override
@@ -218,7 +217,7 @@ public class LocationServiceImpl implements LocationService {
     /**
      * 获取订单服务最后一个位置信息
      *
-     * @param orderId
+     * @param orderId 订单id
      * @return
      */
     @Override

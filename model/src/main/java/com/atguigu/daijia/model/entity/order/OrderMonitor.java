@@ -5,7 +5,11 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 14:43
+ * @Description: 订单监控
+ */
 @Data
 @Schema(description = "OrderMonitor")
 @TableName("order_monitor")

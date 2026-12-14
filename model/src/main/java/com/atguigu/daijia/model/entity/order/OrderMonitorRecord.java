@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 16:18
+ * @Description: 订单监控对象
+ */
 @Data
 @Schema(description = "OrderMonitorRecord")
 @Document("order_monitor_record")

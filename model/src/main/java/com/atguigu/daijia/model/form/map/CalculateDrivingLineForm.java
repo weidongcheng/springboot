@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 14:00
+ * @Description: 计算司机路线
+ */
 @Data
 public class CalculateDrivingLineForm {
 

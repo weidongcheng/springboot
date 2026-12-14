@@ -28,7 +28,7 @@ public class FileServiceImpl implements FileService {
     /**
      * 上传到minio
      *
-     * @param file
+     * @param file 要上传的文件
      * @return
      */
     @Override
@@ -37,7 +37,7 @@ public class FileServiceImpl implements FileService {
             // 创建一个Minio的客户端对象
             MinioClient minioClient = MinioClient.builder()
                     .endpoint(minioProperties.getEndpointUrl())
-                    .credentials(minioProperties.getAccessKey(), minioProperties.getSecreKey())
+                    .credentials(minioProperties.getAccessKey(), minioProperties.getSecretKey())
                     .build();
 
             // 判断桶是否存在

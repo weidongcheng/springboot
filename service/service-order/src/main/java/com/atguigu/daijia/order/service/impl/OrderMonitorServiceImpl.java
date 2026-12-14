@@ -22,7 +22,7 @@ public class OrderMonitorServiceImpl extends ServiceImpl<OrderMonitorMapper, Ord
 
     /**
      * 保存订单监控记录数据
-     * @param orderMonitorRecord
+     * @param orderMonitorRecord 订单监控对象
      * @return
      */
     @Override
@@ -33,7 +33,7 @@ public class OrderMonitorServiceImpl extends ServiceImpl<OrderMonitorMapper, Ord
 
     /**
      * 保存订单监控信息
-     * @param orderMonitor
+     * @param orderMonitor 订单监控
      * @return
      */
     @Override
@@ -44,7 +44,7 @@ public class OrderMonitorServiceImpl extends ServiceImpl<OrderMonitorMapper, Ord
 
     /**
      * 根据订单id获取订单监控信息
-     * @param orderId
+     * @param orderId 订单id
      * @return
      */
     @Override
@@ -54,7 +54,7 @@ public class OrderMonitorServiceImpl extends ServiceImpl<OrderMonitorMapper, Ord
 
     /**
      * 更新订单监控信息
-     * @param orderMonitor
+     * @param orderMonitor 要更新的订单监控对象
      * @return
      */
     @Override

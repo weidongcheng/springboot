@@ -14,6 +14,6 @@ import org.springframework.context.annotation.Configuration;
 public class MinioProperties {
     private String endpointUrl;
     private String accessKey;
-    private String secreKey;
+    private String secretKey;
     private String bucketName;
 }

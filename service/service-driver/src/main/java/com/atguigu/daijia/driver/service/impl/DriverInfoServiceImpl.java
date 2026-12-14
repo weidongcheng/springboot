@@ -331,7 +331,7 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 获取司机基本信息
      *
-     * @param driverId
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -356,8 +356,8 @@ public class DriverInfoServiceImpl extends ServiceImpl<DriverInfoMapper, DriverI
     /**
      * 获取司机OpenId
      *
-     * @param driverId
-     * @return
+     * @param driverId 司机id
+     * @return 微信openId
      */
     @Override
     public String getDriverOpenId(Long driverId) {

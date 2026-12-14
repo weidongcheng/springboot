@@ -114,8 +114,8 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 获取订单账单详细信息
      *
-     * @param orderId
-     * @param driverId
+     * @param orderId 订单id
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -148,7 +148,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 计算最佳驾驶线路
      *
-     * @param calculateDrivingLineForm
+     * @param calculateDrivingLineForm 计算司机路线vo
      * @return
      */
     @Override

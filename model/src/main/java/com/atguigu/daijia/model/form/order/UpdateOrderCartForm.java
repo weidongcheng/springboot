@@ -5,7 +5,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 14:15
+ * @Description: 更新车辆信息
+ */
 @Data
 @Schema(description = "更新订单车辆表单")
 public class UpdateOrderCartForm {

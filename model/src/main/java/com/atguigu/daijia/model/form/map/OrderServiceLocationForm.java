@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 16:01
+ * @Description: 订单服务位置
+ */
 @Data
 public class OrderServiceLocationForm {
 
@@ -14,7 +18,7 @@ public class OrderServiceLocationForm {
     @Schema(description = "经度")
     private BigDecimal longitude;
 
-    @Schema(description = "伟度")
+    @Schema(description = "纬度")
     private BigDecimal latitude;
 
 }
