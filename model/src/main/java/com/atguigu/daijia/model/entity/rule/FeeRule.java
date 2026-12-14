@@ -5,7 +5,11 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 17:05
+ * @Description: 代驾费用规则
+ */
 @Data
 @Schema(description = "FeeRule")
 @TableName("fee_rule")

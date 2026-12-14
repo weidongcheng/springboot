@@ -5,7 +5,11 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/14 17:06
+ * @Description: 系统奖励规则
+ */
 @Data
 @Schema(description = "RewardRule")
 @TableName("reward_rule")

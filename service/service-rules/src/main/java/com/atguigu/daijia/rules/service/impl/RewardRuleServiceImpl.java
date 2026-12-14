@@ -8,9 +8,9 @@ import com.atguigu.daijia.model.form.rules.RewardRuleRequest;
 import com.atguigu.daijia.model.form.rules.RewardRuleRequestForm;
 import com.atguigu.daijia.model.vo.rules.RewardRuleResponse;
 import com.atguigu.daijia.model.vo.rules.RewardRuleResponseVo;
+import com.atguigu.daijia.rules.config.DroolsHelper;
 import com.atguigu.daijia.rules.mapper.RewardRuleMapper;
 import com.atguigu.daijia.rules.service.RewardRuleService;
-import com.atguigu.daijia.rules.utils.DroolsHelper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.extern.slf4j.Slf4j;
 import org.kie.api.runtime.KieSession;
@@ -49,7 +49,7 @@ public class RewardRuleServiceImpl implements RewardRuleService {
         }
 
         //创建规则引擎对象
-        KieSession kieSession = DroolsHelper.loadForRuleDb(rewardRule.getName(),rewardRule.getRule());
+        KieSession kieSession = DroolsHelper.loadForRule(rewardRule.getRule());
         //封装返回对象
         RewardRuleResponse rewardRuleResponse = new RewardRuleResponse();
         kieSession.setGlobal("rewardRuleResponse",rewardRuleResponse);
