@@ -73,4 +73,7 @@ public interface OrderInfoService extends IService<OrderInfo> {
 
     //更新订单优惠券金额
     Boolean updateCouponAmount(Long orderId, BigDecimal couponAmount);
+
+    //系统关闭订单
+    void systemCancelOrder(Long orderId);
 }

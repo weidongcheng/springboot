@@ -3,6 +3,7 @@ package com.atguigu.daijia.order.service.impl;
 import com.atguigu.daijia.common.constant.RedisConstant;
 import com.atguigu.daijia.common.execption.GuiguException;
 import com.atguigu.daijia.common.result.ResultCodeEnum;
+import com.atguigu.daijia.common.service.RabbitService;
 import com.atguigu.daijia.model.entity.order.*;
 import com.atguigu.daijia.model.enums.OrderStatus;
 import com.atguigu.daijia.model.form.order.OrderInfoForm;
@@ -21,7 +22,10 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.redisson.api.*;
+import org.redisson.api.RBlockingQueue;
+import org.redisson.api.RDelayedQueue;
+import org.redisson.api.RLock;
+import org.redisson.api.RedissonClient;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -53,6 +57,8 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     private OrderBillMapper orderBillMapper;
     @Autowired
     private OrderProfitsharingMapper orderProfitsharingMapper;
+    @Autowired
+    private RabbitService rabbitService;
 
     /**
      * 乘客下单
@@ -74,6 +80,11 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
 
         //生成订单之后，发送延迟消息
         sendDelayMessage(orderInfo.getId());
+
+        //第二种方式：发送延迟消息，取消订单
+//        rabbitService.sendDealyMessage(MqConst.EXCHANGE_CANCEL_ORDER,
+//                MqConst.ROUTING_CANCEL_ORDER, String.valueOf(orderInfo.getId()),
+//                SystemConstant.CANCEL_ORDER_DELAY_TIME);
 
         //记录日志
         log(orderInfo.getId(), orderInfo.getStatus());
@@ -134,7 +145,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
      * 司机抢单 使用Redisson分布式锁
      *
      * @param driverId 司机id
-     * @param orderId 订单id
+     * @param orderId  订单id
      * @return
      */
     @Override
@@ -273,7 +284,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 司机到达起始点
      *
-     * @param orderId 订单id
+     * @param orderId  订单id
      * @param driverId 司机id
      * @return
      */
@@ -364,7 +375,7 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
      * 根据时间段获取订单数
      *
      * @param startTime 开始时间
-     * @param endTime 结束时间
+     * @param endTime   结束时间
      * @return
      */
     @Override
@@ -634,10 +645,38 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     }
 
     /**
+     * 系统关闭订单
+     *
+     * @param orderId 订单id
+     */
+    @Transactional
+    @Override
+    public void systemCancelOrder(Long orderId) {
+        Integer orderStatus = getOrderStatus(orderId);
+        if (null != orderStatus
+                && orderStatus.intValue() == OrderStatus.WAITING_ACCEPT.getStatus().intValue()) {
+            //取消订单
+            OrderInfo orderInfo = new OrderInfo();
+            orderInfo.setId(orderId);
+            orderInfo.setStatus(OrderStatus.CANCEL_ORDER.getStatus());
+            int row = orderInfoMapper.updateById(orderInfo);
+            if (row == 1) {
+                //记录日志
+                log(orderInfo.getId(), orderInfo.getStatus());
+
+                //删除redis订单标识
+                redisTemplate.delete(RedisConstant.ORDER_ACCEPT_MARK);
+            } else {
+                throw new GuiguException(ResultCodeEnum.UPDATE_ERROR);
+            }
+        }
+    }
+
+    /**
      * 司机抢单：乐观锁方案解决并发问题
      *
      * @param driverId 司机id
-     * @param orderId 订单id
+     * @param orderId  订单id
      * @return
      */
     public Boolean robNewOrder1(Long driverId, Long orderId) {

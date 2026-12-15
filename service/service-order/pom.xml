@@ -32,6 +32,11 @@
             <artifactId>seata-spring-boot-starter</artifactId>
             <version>1.7.1</version>
         </dependency>
+        <dependency>
+            <groupId>com.atguigu.daijia</groupId>
+            <artifactId>rabbit-util</artifactId>
+            <version>1.0</version>
+        </dependency>
     </dependencies>
 
     <build>
