@@ -363,8 +363,8 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
     /**
      * 根据时间段获取订单数
      *
-     * @param startTime
-     * @param endTime
+     * @param startTime 开始时间
+     * @param endTime 结束时间
      * @return
      */
     @Override
@@ -374,14 +374,13 @@ public class OrderInfoServiceImpl extends ServiceImpl<OrderInfoMapper, OrderInfo
         wrapper.ge(OrderInfo::getStartServiceTime, startTime);
         wrapper.lt(OrderInfo::getStartServiceTime, endTime);
 
-        Long count = orderInfoMapper.selectCount(wrapper);
-        return count;
+        return orderInfoMapper.selectCount(wrapper);
     }
 
     /**
      * 结束代驾服务更新订单账单
      *
-     * @param updateOrderBillForm
+     * @param updateOrderBillForm 订单费用表单
      * @return
      */
     @Override

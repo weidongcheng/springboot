@@ -114,7 +114,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 获取订单账单详细信息
      *
-     * @param orderId 订单id
+     * @param orderId  订单id
      * @param driverId 司机id
      * @return
      */
@@ -159,8 +159,8 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 司机到达代驾起始地点
      *
-     * @param orderId
-     * @param driverId
+     * @param orderId  订单id
+     * @param driverId 司机id
      * @return
      */
     @Override
@@ -315,7 +315,7 @@ public class OrderServiceImpl implements OrderService {
     /**
      * 结束代驾服务更新订单账单:使用多线程CompletableFuture实现
      *
-     * @param orderFeeForm
+     * @param orderFeeForm 订单费用表单
      * @return
      */
     @SneakyThrows
@@ -332,11 +332,9 @@ public class OrderServiceImpl implements OrderService {
 
         //2 防止刷单，计算司机的经纬度与代驾的终点经纬度是否在2公里范围内
         CompletableFuture<OrderServiceLastLocationVo> orderServiceLastLocationVoCompletableFuture =
-                CompletableFuture.supplyAsync(() -> {
-                    OrderServiceLastLocationVo orderServiceLastLocationVo =
-                            locationFeignClient.getOrderServiceLastLocation(orderFeeForm.getOrderId()).getData();
-                    return orderServiceLastLocationVo;
-                });
+                CompletableFuture.supplyAsync(
+                        () -> locationFeignClient.getOrderServiceLastLocation(orderFeeForm.getOrderId()).getData()
+                );
 
         //合并上面两个线程
         CompletableFuture.allOf(orderInfoCompletableFuture, orderServiceLastLocationVoCompletableFuture).join();
@@ -396,8 +394,7 @@ public class OrderServiceImpl implements OrderService {
         CompletableFuture<Long> orderNumCompletableFuture = CompletableFuture.supplyAsync(() -> {
             String startTime = new DateTime(orderInfo.getStartServiceTime()).toString("yyyy-MM-dd") + " 00:00:00";
             String endTime = new DateTime(orderInfo.getStartServiceTime()).toString("yyyy-MM-dd") + " 23:59:59";
-            Long orderNum = orderInfoFeignClient.getOrderNumByTime(startTime, endTime).getData();
-            return orderNum;
+            return orderInfoFeignClient.getOrderNumByTime(startTime, endTime).getData();
         });
 
         CompletableFuture<RewardRuleResponseVo> rewardRuleResponseVoCompletableFuture =
@@ -485,12 +482,13 @@ public class OrderServiceImpl implements OrderService {
 
     /**
      * 司机发送账单信息
+     *
      * @param orderId
      * @param driverId
      * @return
      */
     @Override
     public Boolean sendOrderBillInfo(Long orderId, Long driverId) {
-        return orderInfoFeignClient.sendOrderBillInfo(orderId,driverId).getData();
+        return orderInfoFeignClient.sendOrderBillInfo(orderId, driverId).getData();
     }
 }

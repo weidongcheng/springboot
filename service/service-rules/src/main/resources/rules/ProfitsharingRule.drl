@@ -112,7 +112,7 @@ rule "订单金额大于100 天完成订单大于10单"
         $rule:ProfitsharingRuleRequest(orderAmount.doubleValue() > 100.0 && orderNum > 10)
     then
         BigDecimal totalAmount = profitsharingRuleResponse.getOrderAmount().subtract(profitsharingRuleResponse.getPaymentFee());
-        BigDecimal platformIncome = totalAmount.multiply(new BigDecimal("0.18")).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal platformIncome = totalAmount.multiply(new BigDecimal("0.16")).setScale(2, RoundingMode.HALF_UP);
         BigDecimal driverTotalIncome = totalAmount.subtract(platformIncome);
         //代驾司机个税，税率：10%
         BigDecimal driverTaxFee = driverTotalIncome.multiply(new BigDecimal("0.1")).setScale(2, RoundingMode.HALF_UP);

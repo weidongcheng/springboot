@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/15 9:55
+ * @Description: 分账规则请求对象
+ */
 @Data
 public class ProfitsharingRuleRequest {
 

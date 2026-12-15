@@ -4,7 +4,11 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/15 10:04
+ * @Description: 订单费用表单
+ */
 @Data
 @Schema(description = "订单费用表单")
 public class UpdateOrderBillForm {

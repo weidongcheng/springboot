@@ -8,7 +8,11 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.Date;
-
+/**
+ * @Author: wdc
+ * @Date: 2026/12/15 10:22
+ * @Description: 订单信息对象
+ */
 @Data
 @Schema(description = "OrderInfo")
 @TableName("order_info")
@@ -32,7 +36,7 @@ public class OrderInfo extends BaseEntity {
 	@TableField("start_point_longitude")
 	private BigDecimal startPointLongitude;
 
-    @Schema(description = "起始点伟度")
+    @Schema(description = "起始点纬度")
 	@TableField("start_point_latitude")
 	private BigDecimal startPointLatitude;
 
@@ -44,7 +48,7 @@ public class OrderInfo extends BaseEntity {
 	@TableField("end_point_longitude")
 	private BigDecimal endPointLongitude;
 
-    @Schema(description = "结束地点经度")
+    @Schema(description = "结束地点纬度")
 	@TableField("end_point_latitude")
 	private BigDecimal endPointLatitude;
 
